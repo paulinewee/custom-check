@@ -396,7 +396,7 @@ describe("ProbeApp", () => {
       expect(languageValue("Source Language")).toBe("en")
       expect(languageValue("Target Language")).toBe("tw")
       await user.click(screen.getByRole("combobox", { name: "Source Language" }))
-      expect(screen.getByRole("option", { name: "Twi" })).toBeInTheDocument()
+      expect(await screen.findByRole("option", { name: "Twi" })).toBeInTheDocument()
       expect(screen.getByRole("option", { name: "Ga" })).toBeInTheDocument()
       expect(screen.getByRole("option", { name: "Fante" })).toBeInTheDocument()
       expect(screen.queryByRole("option", { name: /English → Twi/ })).not.toBeInTheDocument()
